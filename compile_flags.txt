@@ -1,0 +1,11 @@
+-xc
+-std=c11
+-D_XOPEN_SOURCE=700
+-DSPOT_SWITCH_VERSION="editor"
+-Iinclude
+-isystemvendor/jsmn
+-isystemvendor/va_test
+-Wall
+-Wextra
+-Wshadow
+-Wconversion

@@ -45,6 +45,11 @@ real price sources.
 
 Tested on x86-64 Linux with glibc, and as a static binary on Alpine. The arm64 build has not been tried on a device.
 
+### In a devcontainer
+
+With Docker and VS Code, open the folder and choose *Reopen in Container*. The compiler, libcurl, clangd and the
+checks are all inside. Run `build-static` and `try-home-assistant` outside it, as they need Docker.
+
 ## Use as a library
 
 The core, `spot_plan.h` and `spot_plan.c`, needs only the C library: no network, files, clock or heap. Copy the two

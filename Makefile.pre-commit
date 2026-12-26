@@ -2,13 +2,18 @@ FROM_REF  ?= origin/master
 TO_REF    ?= HEAD
 DEV_IMAGE ?= spot-switch-dev
 
+# Inside the development image, such as in the devcontainer, the tools run directly.
+ifndef SPOT_SWITCH_DEV_IMAGE
 DEV_RUN = docker run --rm --init --user $(shell id -u):$(shell id -g) -e HOME=/workspace/build/home \
 	-v $(CURDIR):/workspace $(DEV_IMAGE)
+endif
 
 .PHONY: dev-image
 dev-image:
+ifndef SPOT_SWITCH_DEV_IMAGE
 	docker build -q -t $(DEV_IMAGE) -f docker/Dockerfile.development docker
 	@mkdir -p build/home
+endif
 
 ## pre-commit-run@Pre-commit: run the hooks on every file
 .PHONY: pre-commit-run

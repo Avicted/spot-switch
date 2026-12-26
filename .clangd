@@ -1,0 +1,4 @@
+# The flags are in compile_flags.txt.
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None

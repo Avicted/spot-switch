@@ -1,0 +1,24 @@
+{
+  "name": "spot-switch",
+  "build": {
+    "dockerfile": "../docker/Dockerfile.development",
+    "context": "../docker"
+  },
+  "initializeCommand": "mkdir -p build/devcontainer",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "mounts": ["source=${localWorkspaceFolder}/build/devcontainer,target=/workspace/build,type=bind"],
+  "remoteUser": "dev",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "make build",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "llvm-vs-code-extensions.vscode-clangd",
+        "ms-vscode.cpptools",
+        "timonwong.shellcheck",
+        "editorconfig.editorconfig"
+      ]
+    }
+  }
+}
