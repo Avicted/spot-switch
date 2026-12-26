@@ -1,0 +1,32 @@
+FROM_REF  ?= origin/master
+TO_REF    ?= HEAD
+DEV_IMAGE ?= spot-switch-dev
+
+DEV_RUN = docker run --rm --init --user $(shell id -u):$(shell id -g) -e HOME=/workspace/build/home \
+	-v $(CURDIR):/workspace $(DEV_IMAGE)
+
+.PHONY: dev-image
+dev-image:
+	docker build -q -t $(DEV_IMAGE) -f docker/Dockerfile.development docker
+	@mkdir -p build/home
+
+## pre-commit-run@Pre-commit: run the hooks on every file
+.PHONY: pre-commit-run
+pre-commit-run: dev-image
+	$(DEV_RUN) sh -c 'git ls-files -co --exclude-standard | xargs prek run --show-diff-on-failure --files'
+
+## pre-commit-pr-run@Pre-commit: run the hooks and check the commit messages from FROM_REF to TO_REF
+.PHONY: pre-commit-pr-run
+pre-commit-pr-run: dev-image
+	$(DEV_RUN) prek run --show-diff-on-failure --from-ref $(FROM_REF) --to-ref $(TO_REF)
+	$(DEV_RUN) scripts/check-commit-messages.sh $(FROM_REF) $(TO_REF)
+
+## coverage@Test: measure the line coverage of the offline tests, report in build/coverage/index.html
+.PHONY: coverage
+coverage: dev-image
+	$(DEV_RUN) make coverage-in-image COVERAGE_MINIMUM=$(COVERAGE_MINIMUM)
+
+## analyze@Quality: run clang-tidy on the sources in the development image
+.PHONY: analyze
+analyze: dev-image
+	$(DEV_RUN) sh -c 'clang-tidy --quiet src/*.c tests/*.c -- $(subst ",\",$(subst ',,$(BASE_CFLAGS)))'

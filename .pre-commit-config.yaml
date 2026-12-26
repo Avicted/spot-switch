@@ -1,0 +1,36 @@
+default_stages: [pre-commit]
+exclude: ^(vendor/|tests/data/|LICENSE)
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-merge-conflict
+
+  - repo: local
+    hooks:
+      - id: clang-format
+        name: clang-format
+        entry: clang-format -i --Werror
+        language: system
+        types_or: [c]
+      - id: shellcheck
+        name: shellcheck
+        entry: shellcheck
+        language: system
+        types: [shell]
+      - id: hadolint
+        name: hadolint
+        entry: hadolint
+        language: system
+        files: Dockerfile
+      - id: gitleaks
+        name: gitleaks
+        entry: gitleaks dir --redact .
+        language: system
+        pass_filenames: false

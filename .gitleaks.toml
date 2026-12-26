@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Ignored build output, which holds the test files of the hooks themselves"
+paths = ['''^(\./)?build/''']
