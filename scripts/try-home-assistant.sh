@@ -41,6 +41,6 @@ YAML
 } >"$config/configuration.yaml"
 
 echo "Open http://localhost:$port in a minute. Ctrl+C stops and deletes this Home Assistant."
-exec docker run --rm --name "spot-switch-home-assistant-$port" -p "127.0.0.1:$port:8123" \
+exec docker run --rm -e TZ=Europe/Helsinki --name "spot-switch-home-assistant-$port" -p "127.0.0.1:$port:8123" \
 	--tmpfs /config -v "$PWD/$config/configuration.yaml:/config/configuration.yaml:ro" \
 	-v "$PWD/$config/bin:/config/bin:ro" "$image"

@@ -17,6 +17,10 @@ make build-static PLATFORM=linux/arm64   # Raspberry Pi
 Copy `build/static/spot-switch` to `/config/bin/spot-switch` and make it executable. Building for the other
 architecture needs QEMU support in Docker.
 
+The window follows the time zone of the container, not the one in the settings of Home Assistant. With Home Assistant
+Container, start it with your zone, such as `-e TZ=Europe/Helsinki`; otherwise 22:00 means 22:00 UTC. With Home
+Assistant OS, run `date` in the container to check.
+
 ## 2. Add a sensor
 
 In `configuration.yaml`:
