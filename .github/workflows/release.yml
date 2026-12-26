@@ -39,5 +39,5 @@ jobs:
           persist-credentials: false
       - run: make build-static PLATFORM=${{ matrix.platform }}
       - run: tests/cli.sh build/static/spot-switch
-      - run: cp build/static/spot-switch spot-switch-linux-${{ matrix.arch }}
-      - run: gh release upload "$GITHUB_REF_NAME" spot-switch-linux-${{ matrix.arch }}
+      - run: tar -czf spot-switch-linux-${{ matrix.arch }}.tar.gz -C build/static spot-switch LICENSE THIRD_PARTY_LICENSES
+      - run: gh release upload "$GITHUB_REF_NAME" spot-switch-linux-${{ matrix.arch }}.tar.gz

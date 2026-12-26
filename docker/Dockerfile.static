@@ -3,21 +3,24 @@
 FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS build
 
 # hadolint ignore=DL3018
+RUN apk add --no-cache build-base linux-headers openssl-dev openssl-libs-static perl pkgconf
+
+# Built here because Alpine's static curl pulls in LGPL libraries and protocols that we do not use.
+ADD --checksum=sha256:fc2186817a3966cc99567da5d7284bcd5ed0538d654a634f666ebeeeebe4b174 \
+    https://curl.se/download/curl-8.24.0.tar.xz /curl.tar.xz
+WORKDIR /curl
 RUN <<SCRIPT
     set -eu
-    apk add --no-cache \
-        brotli-static \
-        build-base \
-        curl-dev \
-        curl-static \
-        libidn2-static \
-        libpsl-static \
-        libunistring-static \
-        nghttp2-static \
-        openssl-libs-static \
-        pkgconf \
-        zlib-static \
-        zstd-static
+    tar -xJf /curl.tar.xz --strip-components=1
+    ./configure --quiet --disable-shared --enable-static --with-openssl \
+        --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
+        --without-brotli --without-libidn2 --without-libpsl --without-nghttp2 --without-zlib --without-zstd \
+        --disable-dict --disable-docs --disable-file --disable-ftp --disable-gopher --disable-imap --disable-ipfs \
+        --disable-ldap --disable-manual --disable-mqtt --disable-pop3 --disable-rtsp --disable-smb --disable-smtp \
+        --disable-telnet --disable-tftp --disable-websockets
+    make -s -j"$(nproc)" -C lib install
+    make -s -C include install
+    make -s install-pkgconfigDATA
 SCRIPT
 
 WORKDIR /source
@@ -26,3 +29,4 @@ RUN make build STATIC=1
 
 FROM scratch
 COPY --from=build /source/build/spot-switch /spot-switch
+COPY LICENSE THIRD_PARTY_LICENSES /

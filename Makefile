@@ -16,7 +16,7 @@ HARDEN_CFLAGS := -fstack-protector-strong -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=2
 ASAN_FLAGS := -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -g -O1
 
 ifdef STATIC
-LINK_FLAGS := -static
+LINK_FLAGS := -static -s
 CURL_LIBS  := $(shell pkg-config --static --libs libcurl) -lm
 else
 CURL_LIBS  := $(shell pkg-config --libs libcurl) -lm

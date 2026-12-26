@@ -77,4 +77,5 @@ A market is a `spot_provider_t`: one function that lists the URLs and one that p
 
 ## License
 
-[MPL-2.0](LICENSE). `vendor/jsmn` is MIT.
+[MPL-2.0](LICENSE). `vendor/jsmn` is MIT. The static binary also contains curl, OpenSSL and musl, see
+[THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES).
